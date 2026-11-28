@@ -69,6 +69,7 @@ final class AIDUIKitTests: XCTestCase {
 // MARK: - Test Component Examples
 
     struct TestComponentScheme: AIDUIComponentScheme {
+        static let name = "test_component"
     let title: String
     let color: String?
     
@@ -106,7 +107,7 @@ final class ComponentViewTests: XCTestCase {
         let factory = AIDUIComponentFactory()
         
         // Test registering a component view type
-        factory.register(TestComponent.self, as: "test_component")
+        factory.register(TestComponent.self)
         
         XCTAssertTrue(factory.isRegistered(component: "test_component"))
         

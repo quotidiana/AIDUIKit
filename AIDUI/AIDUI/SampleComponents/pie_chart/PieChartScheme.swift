@@ -9,6 +9,7 @@ import Foundation
 import AIDUIKit
 
 public struct PieChartScheme: AIDUIComponentScheme {
+    public static let name = "pie_chart"
     let data: [PieChartSegment]
     let style: PieChartStyle?
 }

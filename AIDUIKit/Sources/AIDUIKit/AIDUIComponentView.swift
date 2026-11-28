@@ -44,12 +44,26 @@ public extension AIDUIComponentView {
 // MARK: - Registration Helper
 
 public extension AIDUIComponentFactory {
-    /// Registers a component view type with the factory
-    /// - Parameters:
-    ///   - componentType: The component view type to register
-    ///   - name: The name to register the component under (defaults to the type name)
-    func register<T: AIDUIComponentView>(_ componentType: T.Type, as name: String? = nil) {
-        let componentName = name ?? String(describing: componentType)
-        register(component: componentName, builder: componentType.builder())
+    /// Registers a component view under its scheme's name.
+    ///
+    ///     factory.register(BarChartView.self)
+    func register<T: AIDUIComponentView>(_ componentType: T.Type) {
+        register(T.Scheme.self) { T(scheme: $0) }
     }
-} 
+
+    /// Registers a scheme under its name with a view built from it, for when the
+    /// app wraps or styles the component.
+    ///
+    ///     factory.register(BarChartScheme.self) { BarChartView(scheme: $0).padding() }
+    func register<S: AIDUIComponentScheme, V: View>(
+        _ schemeType: S.Type,
+        @ViewBuilder view: @escaping (S) -> V
+    ) {
+        register(component: S.name) { data in
+            let decoder = JSONDecoder()
+            decoder.keyDecodingStrategy = .convertFromSnakeCase
+            let component = try decoder.decode(AIDUIComponent<S>.self, from: data)
+            return AnyView(view(component.arguments))
+        }
+    }
+}

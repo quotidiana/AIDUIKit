@@ -9,6 +9,7 @@ import Foundation
 import AIDUIKit
 
 public struct LineChartScheme: AIDUIComponentScheme {
+    public static let name = "line_chart"
     let title: String?
     let data: [LineChartDataPoint]
     let style: LineChartStyle?

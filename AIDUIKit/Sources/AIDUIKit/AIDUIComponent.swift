@@ -28,13 +28,18 @@ public struct AIDUIComponent<T: AIDUIComponentScheme>: Codable, Hashable {
     }
 }
 
-/// Protocol that all component schemes must conform to
-/// 
-/// Component schemes define the structure and data required for a specific component type.
-/// They must be Codable for JSON serialization and Hashable for efficient comparison.
-public protocol AIDUIComponentScheme: Codable, Hashable {}
+/// The data a component is built from, and the name it's sent under.
+///
+/// `name` is the component's wire name (the payload's `"name"`, e.g. `"bar_chart"`).
+/// Registering by scheme type keys the factory on it, so the name is declared once,
+/// next to the data it describes.
+public protocol AIDUIComponentScheme: Codable, Hashable {
+    static var name: String { get }
+}
 
-/// Empty scheme for components that don't require any arguments
+/// Empty scheme for components that don't require any arguments. Also used to
+/// read a payload's name before its arguments are decoded.
 public struct EmptyScheme: AIDUIComponentScheme {
+    public static let name = ""
     public init() {}
 } 

@@ -9,6 +9,7 @@ import Foundation
 import AIDUIKit
 
 public struct SeriesChartScheme: AIDUIComponentScheme, Codable, Hashable {
+    public static let name = "series_chart"
     let series: [Series]
     let xLabel: String = "XLabel"
     let style: SeriesChartStyle?
