@@ -15,7 +15,7 @@ public class AIDUIComponentFactory: ObservableObject {
     /// Type alias for component builder functions
     /// - Parameter data: The JSON data for the component
     /// - Returns: A SwiftUI view wrapped in AnyView
-    public typealias ComponentBuilder = (Data) -> AnyView
+    public typealias ComponentBuilder = (Data) throws -> AnyView
     
     private let decoder: JSONDecoder
     private var componentBuilders: [String: ComponentBuilder]
@@ -47,13 +47,17 @@ public class AIDUIComponentFactory: ObservableObject {
             let base = try decoder.decode(AIDUIComponent<EmptyScheme>.self, from: processedData)
             
             if let builder = componentBuilders[base.name] {
-                return builder(processedData)
+                return try builder(processedData)
             }
             
             print("⚠️ No builder found for component: \(base.name)")
             return AnyView(EmptyView())
         } catch {
             print("❌ Error creating component view: \(error)")
+            if let rawData = try? JSONEncoder().encode(dictionary),
+               let jsonString = String(data: rawData, encoding: .utf8) {
+                print("❌ Raw component data: \(jsonString)")
+            }
             return AnyView(EmptyView())
         }
     }
